@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重庆山城巷数智化感知与保护传播系统</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <!-- 自定义样式 -->
+    <style>
+        /* 基础配色：巴渝青灰+木质暖调 */
+        :root {
+            --primary-color: #3A405A;
+            /* 青灰色 */
+            --secondary-color: #A67C52;
+            /* 木质暖色 */
+            --light-color: #F2EFE9;
+            /* 米白色 */
+            --dark-color: #262933;
+            /* 深灰 */
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: var(--light-color) !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(242, 239, 233, 0.8)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Hero区样式 */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url("image/1.png") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-color);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-btn {
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            background-color: #8B6A42;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 卡片通用样式 */
+        .feature-card,
+        .plan-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover,
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        /* 标题样式 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 50px;
+        }
+
+        .section-title h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: "";
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 表格样式 */
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-table th,
+        .custom-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .custom-table th {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            font-weight: 500;
+        }
+
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .custom-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* 技术架构图样式 */
+        .arch-img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+        }
+
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .timeline-left {
+            left: 0;
+        }
+
+        .timeline-right {
+            left: 50%;
+        }
+
+        .timeline-left::after {
+            right: -13px;
+        }
+
+        .timeline-right::after {
+            left: -13px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-left::after,
+            .timeline-right::after {
+                left: 18px;
+            }
+
+            .timeline-right {
+                left: 0%;
+            }
+        }
+
+        /* 底部样式 */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 60px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-info {
+            margin-bottom: 40px;
+        }
+
+        .footer-title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            color: var(--light-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+        }
+
+        /* 表单样式 */
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.25rem rgba(166, 124, 82, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="demoModalLabel">提示信息</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Demo正在制作中，敬请期待！</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fs-5" href="#home">
+                <i class="fa fa-landmark mr-2"></i>山城巷数智化系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#background">项目背景</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#solution">数智化方案</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tech">技术架构</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#research">调研成果</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#progress">实施进展</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#benefit">效益展望</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">合作联系</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero区 -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">数智赋能山城巷 活化传承母城记忆</h1>
+            <p class="lead mb-6 col-md-8 mx-auto">重庆传统风貌区“精准保护-沉浸体验-活态传承”一体化解决方案</p>
+            <div class="d-flex flex-wrap justify-content-center">
+                <a href="#solution" class="hero-btn">
+                    <i class="fa fa-cogs mr-2"></i>查看数智化方案
+                </a>
+                <button class="hero-btn" data-bs-toggle="modal" data-bs-target="#demoModal">
+                    <i class="fa fa-vr-cardboard mr-2"></i>体验MR互动Demo
+                </button>
+                <a href="#research" class="hero-btn">
+                    <i class="fa fa-bar-chart mr-2"></i>了解调研数据
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心亮点速览 -->
+    <section class="container py-10">
+        <div class="section-title">
+            <h2>核心亮点</h2>
+        </div>
+        <div class="row">
+            <!-- 精准保护 -->
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <div class="card-icon">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <h3 class="h4 mb-3 text-primary">精准保护</h3>
+                    <ul class="list-unstyled text-start">
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>无人机+BIM建筑病害监测</li>
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>山洪灾害双参数预警</li>
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>LOD300精度BIM模型</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- 沉浸体验 -->
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <div class="card-icon">
+                        <i class="fa fa-vr-cardboard"></i>
+                    </div>
+                    <h3 class="h4 mb-3 text-primary">沉浸体验</h3>
+                    <ul class="list-unstyled text-start">
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>MR三条特色体验线路</li>
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>10语种AI方言交互</li>
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>历史场景MR重现</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- 活态传承 -->
+            <div class="col-md-4">
+                <div class="feature-card text-center">
+                    <div class="card-icon">
+                        <i class="fa fa-history"></i>
+                    </div>
+                    <h3 class="h4 mb-3 text-primary">活态传承</h3>
+                    <ul class="list-unstyled text-start">
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>WebXR跨平台文化传播</li>
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>建筑技艺数字交互库</li>
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>文化基因区块链存证</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目背景 -->
+    <section id="background" class="bg-white py-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>项目背景</h2>
+            </div>
+
+            <!-- 山城巷概况 -->
+            <div class="row mb-10">
+                <div class="col-md-6">
+                    <h3 class="h4 mb-4 text-primary">1. 山城巷概况</h3>
+                    <p class="mb-3">
+                        重庆唯一以“山城”命名的传统风貌区，承载“母城”记忆，涵盖<strong>15处文保单位</strong>（法国仁爱堂、厚庐石库门等），融合巴渝民居、开埠文化、抗战记忆三大文化脉络。</p>
+                    <p class="mb-3">空间特色为“立体嵌套”山地街巷格局，最大高差71米，核心街巷宽1.2-3.5米，保留“四横三纵六院一坝”原始肌理，是重庆山地城市空间的典型缩影。</p>
+                    <p>政策支撑：响应《重庆市历史文化名城保护规划（2021-2035年）》“数智化赋能历史文化保护”战略，入选自然资源部城市更新优秀案例。</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="image\2.webp" alt="山城巷实景" class="img-fluid rounded shadow">
+                </div>
+            </div>
+
+            <!-- 现存核心问题 -->
+            <h3 class="h4 mb-4 text-primary">2. 现存核心问题</h3>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h4 class="h5 mb-3"><i class="fa fa-map-signs text-secondary mr-2"></i>空间制约</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">主街坡度18°，老年游客仅完成60%核心景点打卡</li>
+                            <li class="mb-2">冬季低温（8℃）降低户外停留意愿，室内体验点拥挤</li>
+                            <li>核心街巷仅容2人并行，高峰时段需侧身通行</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h4 class="h5 mb-3"><i class="fa fa-info-circle text-secondary mr-2"></i>服务短板</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">30处导览牌中60%未标无障碍通道与紧急出口</li>
+                            <li class="mb-2">公厕间隔超500米，高峰时段排队超20分钟</li>
+                            <li>固定讲解场次每日仅3场，80%游客错过</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h4 class="h5 mb-3"><i class="fa fa-comment-o text-secondary mr-2"></i>体验浅层化</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">外籍游客（26.7%）依赖手机导航（83%），方言沟通隔阂</li>
+                            <li class="mb-2">80%文化物件仅提供图文解说，互动性不足</li>
+                            <li>历史建筑缺失导致游客对原貌理解偏差</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数智化解决方案 -->
+    <section id="solution" class="py-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>数智化解决方案</h2>
+            </div>
+
+            <!-- 精准保护 -->
+            <div class="row mb-10">
+                <div class="col-md-12 mb-6">
+                    <h3 class="h4 text-primary"><i class="fa fa-shield mr-2"></i>1. 精准保护：动态监测与文化存续</h3>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h5 class="mb-3">建筑病害智能监测</h5>
+                        <p class="mb-2">技术组合：<strong>无人机多光谱传感器 + BIM + 深度学习算法</strong></p>
+                        <p class="mb-2">功能：自动识别木结构腐朽、墙体裂缝，生成含修缮优先级的三维报告</p>
+                        <p>效果：建筑病害识别速率提升70%，避免“拆真建假”</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h5 class="mb-3">灾害预警机制</h5>
+                        <p class="mb-2">双参数阈值：降雨量+山体位移</p>
+                        <p class="mb-2">响应方式：“短信推送+声光警示”三级响应</p>
+                        <p>响应时间：从传统1小时压缩至<strong>15分钟</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h5 class="mb-3">文化基因数据库</h5>
+                        <p class="mb-2">内容：关联15处文保单位与非物质文化遗产（步道技艺、川江号子）</p>
+                        <p class="mb-2">存储：100+段口述史音频、LOD300精度BIM模型</p>
+                        <p>功能：支持文物管理部门数据共享，辅助保护决策</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 沉浸体验 -->
+            <div class="row mb-10">
+                <div class="col-md-12 mb-6">
+                    <h3 class="h4 text-primary"><i class="fa fa-vr-cardboard mr-2"></i>2. 沉浸体验：数智化感知系统</h3>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5 class="mb-3">跨语言交互与建筑解析</h5>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i
+                                class="fa fa-check text-secondary mr-2"></i>AI多语言对话：支持10种外语+重庆方言，解析“摆龙门阵”等方言内涵</li>
+                        <li class="mb-2"><i class="fa fa-check text-secondary mr-2"></i>专业术语转译：如“吊脚楼高架防潮”类比“东南亚高脚屋智慧”
+                        </li>
+                        <li><i class="fa fa-check text-secondary mr-2"></i>三维建筑解析：拆解厚庐石库门青砖工艺，受损部分影像修复</li>
+                    </ul>
+                    <img src="image\3.png" alt="MR建筑解析" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5 class="mb-3">三条特色体验线路</h5>
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>线路类型</th>
+                                <th>技术支撑</th>
+                                <th>核心体验</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>风景之路</td>
+                                <td>UWB定位（≤0.3米）</td>
+                                <td>15处视野点叠加1930年代长江岸线</td>
+                            </tr>
+                            <tr>
+                                <td>文化之路</td>
+                                <td>拍照识别+近距感应</td>
+                                <td>30个符号触发AI解说+老工匠口述史</td>
+                            </tr>
+                            <tr>
+                                <td>传承之路</td>
+                                <td>Dijkstra算法动线</td>
+                                <td>MR重现抗战场景，积分兑换文创</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 活态传承 -->
+            <div class="row">
+                <div class="col-md-12 mb-6">
+                    <h3 class="h4 text-primary"><i class="fa fa-history mr-2"></i>3. 活态传承：数字化传播机制</h3>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <img src="image\4.png" alt="WebXR传播" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <ul class="list-unstyled">
+                        <li class="mb-4">
+                            <h5 class="mb-2"><i class="fa fa-globe text-secondary mr-2"></i>WebXR跨平台传播</h5>
+                            <p>通过SketchUp 1:1三维场景，适配外籍游客常用设备（谷歌眼镜、苹果ARkit），无需下载APP即可“云游山城巷”</p>
+                        </li>
+                        <li class="mb-4">
+                            <h5 class="mb-2"><i class="fa fa-users text-secondary mr-2"></i>社区与教育联动</h5>
+                            <p>开放“消失建筑复原”功能（如金马小学旧貌重现），向居民征集历史记忆；联动重庆交通大学开设“文化传承”课程，转化为实践教学平台</p>
+                        </li>
+                        <li>
+                            <h5 class="mb-2"><i class="fa fa-creative-commons text-secondary mr-2"></i>技术复用与推广</h5>
+                            <p>模块化设计支持与重庆智慧城市平台对接，开放文化基因库API接口，供十八梯、磁器口等同类风貌区复用</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术架构 -->
+    <section id="tech" class="bg-white py-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>技术架构</h2>
+            </div>
+
+            <!-- 三层架构可视化 -->
+            <div class="text-center mb-8">
+                <img src="image\5.png" alt="技术架构图" class="arch-img">
+                <p class="text-muted mt-2">“感知层-数据层-应用层”三层架构示意图</p>
+            </div>
+
+            <div class="row">
+                <!-- 感知层 -->
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h3 class="h5 mb-3 text-primary">1. 感知层：数据采集与监控</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i
+                                    class="fa fa-wifi text-secondary mr-2"></i>UWB定位基站：50米间距部署，覆盖核心区域，定位精度≤0.3米</li>
+                            <li class="mb-2"><i
+                                    class="fa fa-drone text-secondary mr-2"></i>无人机多光谱传感器：采集建筑病害、地形高差数据（最大71米）</li>
+                            <li class="mb-2"><i class="fa fa-video-camera text-secondary mr-2"></i>高清摄像头：监测人流密度、文物安全状态
+                            </li>
+                            <li><i class="fa fa-thermometer-half text-secondary mr-2"></i>环境传感器：实时采集温度、降雨量、山体位移数据</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 数据层 -->
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h3 class="h5 mb-3 text-primary">2. 数据层：存储与智能分析</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i
+                                    class="fa fa-database text-secondary mr-2"></i>TDSQL分布式数据库：存储LOD300精度BIM模型、日均10万+条游客行为数据
+                            </li>
+                            <li class="mb-2"><i
+                                    class="fa fa-line-chart text-secondary mr-2"></i>Python随机森林算法：分析建筑病害趋势、游客偏好（如外籍游客关注防空洞）
+                            </li>
+                            <li class="mb-2"><i class="fa fa-filter text-secondary mr-2"></i>数据清洗模块：处理712条游客评论，提取高频痛点词汇
+                            </li>
+                            <li><i class="fa fa-share-alt text-secondary mr-2"></i>数据共享接口：向文物管理部门、旅游平台开放核心数据</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 应用层 -->
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h3 class="h5 mb-3 text-primary">3. 应用层：多端交互与管理</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fa fa-code text-secondary mr-2"></i>开发工具：Microsoft Mixed Reality
+                                Toolkit、Unity引擎</li>
+                            <li class="mb-2"><i class="fa fa-mobile text-secondary mr-2"></i>终端适配：MR眼镜（PICO
+                                4）、手机APP、平板小程序</li>
+                            <li class="mb-2"><i
+                                    class="fa fa-tachometer text-secondary mr-2"></i>管理后台：“一屏统览”游客热力图、设备状态、预警信息</li>
+                            <li><i class="fa fa-gamepad text-secondary mr-2"></i>互动功能：MR场景重现、积分打卡、文化问答</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心技术名词解释 -->
+            <div class="mt-8">
+                <h3 class="h4 mb-4 text-primary">核心技术名词解释</h3>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="feature-card text-center">
+                            <h5 class="font-bold">UWB</h5>
+                            <p class="text-sm">超宽带定位技术，穿透性强，适用于复杂街巷遮挡场景</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="feature-card text-center">
+                            <h5 class="font-bold">BIM (LOD300)</h5>
+                            <p class="text-sm">建筑信息模型（构件级精度），清晰展示墙体裂缝细节</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="feature-card text-center">
+                            <h5 class="font-bold">WebXR</h5>
+                            <p class="text-sm">网页端扩展现实技术，无需下载APP即可体验虚拟场景</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="feature-card text-center">
+                            <h5 class="font-bold">Dijkstra算法</h5>
+                            <p class="text-sm">最短路径算法，用于生成个性化游览动线</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 调研成果 -->
+    <section id="research" class="py-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>调研成果</h2>
+            </div>
+
+            <!-- 调研概况 -->
+            <div class="row mb-8">
+                <div class="col-md-6">
+                    <h3 class="h4 mb-4 text-primary">1. 调研概况</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <h5 class="mb-1"><i class="fa fa-calendar text-secondary mr-2"></i>时间范围</h5>
+                            <p>2024.12.1-2025.3.31（覆盖冬季淡季+春节高峰+“天灯节”活动）</p>
+                        </li>
+                        <li class="mb-3">
+                            <h5 class="mb-1"><i class="fa fa-users text-secondary mr-2"></i>样本构成</h5>
+                            <ul class="list-disc ms-5">
+                                <li>线下访谈：32人（本地18人、市外14人；老年25%、家庭40%、青年35%）</li>
+                                <li>线上问卷：77份（外籍12人，覆盖8国，26.7%依赖手机导航）</li>
+                                <li>网络文本：712条大众点评评论（Python爬虫采集）</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5 class="mb-1"><i class="fa fa-map-marker text-secondary mr-2"></i>实施路径</h5>
+                            <ul class="list-disc ms-5">
+                                <li>线下：3条核心动线测绘、商户/居民深度访谈</li>
+                                <li>线上：多语言问卷（Google Forms+问卷星）、评论文本分析</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <img src="image\7.jpeg" alt="调研现场" class="img-fluid rounded shadow">
+                </div>
+            </div>
+
+            <!-- 核心痛点结论 -->
+            <h3 class="h4 mb-4 text-primary">2. 核心痛点结论</h3>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h5 class="mb-3">地形制约数据</h5>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 60%"
+                                aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">老年游客打卡率60%</div>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 40%"
+                                aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">冬季户外停留意愿↓40%</div>
+                        </div>
+                        <p>主街平均坡度18°，最大高差71米，体力门槛筛选大量游客</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h5 class="mb-3">导览混乱数据</h5>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 60%"
+                                aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">导览牌缺失无障碍标识60%</div>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 83%"
+                                aria-valuenow="83" aria-valuemin="0" aria-valuemax="100">外籍游客依赖手机导航83%</div>
+                        </div>
+                        <p>固定讲解场次不足，80%游客无法获取深度文化信息</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <h5 class="mb-3">体验浅层数据</h5>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 80%"
+                                aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">文化物件仅图文解说80%</div>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: 75%"
+                                aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">青年游客需求“建筑参数化模型”75%</div>
+                        </div>
+                        <p>方言沟通隔阂导致26.7%外籍游客体验偏差</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实施进展 -->
+    <section id="progress" class="bg-white py-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>实施进展</h2>
+            </div>
+
+            <!-- 时间线 -->
+            <div class="timeline">
+                <!-- 已完成 -->
+                <div class="timeline-item timeline-left">
+                    <div class="timeline-content">
+                        <h3 class="h5 text-primary">已完成工作（2024.12-2025.4）</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fa fa-check-circle text-secondary mr-2"></i>UWB定位基站部署（核心区域100%覆盖）
+                            </li>
+                            <li class="mb-2"><i
+                                    class="fa fa-check-circle text-secondary mr-2"></i>MR多语言对话系统开发（方言识别准确率88%）</li>
+                            <li class="mb-2"><i
+                                    class="fa fa-check-circle text-secondary mr-2"></i>15处文保单位BIM模型搭建（LOD300精度）</li>
+                            <li class="mb-2"><i
+                                    class="fa fa-check-circle text-secondary mr-2"></i>712条游客评论分析、12名外籍游客深度访谈</li>
+                            <li><i class="fa fa-check-circle text-secondary mr-2"></i>MR平台雏形搭建（支持“风景之路”15处视野点交互）</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 下一步1 -->
+                <div class="timeline-item timeline-right">
+                    <div class="timeline-content">
+                        <h3 class="h5 text-primary">下一步计划（2025.5-2025.9）</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i
+                                    class="fa fa-arrow-circle-right text-secondary mr-2"></i>确定28个交互节点（厚庐、仁爱堂、“寿”字墙等）
+                            </li>
+                            <li class="mb-2"><i
+                                    class="fa fa-arrow-circle-right text-secondary mr-2"></i>建立用户反馈机制（APP评论入口+线下问卷）</li>
+                            <li class="mb-2"><i
+                                    class="fa fa-arrow-circle-right text-secondary mr-2"></i>每月迭代功能，优化老年群体操作界面</li>
+                            <li><i class="fa fa-arrow-circle-right text-secondary mr-2"></i>线下试验投放50次，收集游客满意度数据</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 下一步2 -->
+                <div class="timeline-item timeline-left">
+                    <div class="timeline-content">
+                        <h3 class="h5 text-primary">长远计划（2025.10-2026.2）</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i
+                                    class="fa fa-long-arrow-right text-secondary mr-2"></i>撰写项目论文，投递《城市规划》《建筑学报》核心期刊
+                            </li>
+                            <li class="mb-2"><i
+                                    class="fa fa-long-arrow-right text-secondary mr-2"></i>对接重庆智慧城市平台，开放API接口</li>
+                            <li class="mb-2"><i
+                                    class="fa fa-long-arrow-right text-secondary mr-2"></i>开发“元宇宙分馆”，实现线上云游功能</li>
+                            <li><i class="fa fa-long-arrow-right text-secondary mr-2"></i>打造“山地历史街区数字保护国际示范平台”</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 试验数据 -->
+            <div class="mt-10">
+                <h3 class="h4 mb-4 text-primary">线下试验数据（2025.3）</h3>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>试验内容</th>
+                            <th>参与人数</th>
+                            <th>满意度</th>
+                            <th>核心反馈</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>MR风景之路体验</td>
+                            <td>50人（外籍12人）</td>
+                            <td>82%</td>
+                            <td>历史岸线对比功能最受欢迎</td>
+                        </tr>
+                        <tr>
+                            <td>多语言交互系统</td>
+                            <td>35人（外籍10人）</td>
+                            <td>78%</td>
+                            <td>方言转译准确率需提升</td>
+                        </tr>
+                        <tr>
+                            <td>积分打卡功能</td>
+                            <td>42人（青年28人）</td>
+                            <td>85%</td>
+                            <td>希望增加文创兑换品类</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 效益展望 -->
+    <section id="benefit" class="py-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>效益展望</h2>
+            </div>
+
+            <!-- 多维效益 -->
+            <div class="row mb-8">
+                <div class="col-md-12 mb-6">
+                    <h3 class="h4 text-primary">1. 多维效益</h3>
+                </div>
+                <div class="col-md-12">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>维度</th>
+                                <th>核心指标</th>
+                                <th>现状</th>
+                                <th>预期成果（2026年）</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>经济效益</td>
+                                <td>游客停留时长/二次消费率</td>
+                                <td>3小时/45%</td>
+                                <td>4.5小时/75%（提升30%）</td>
+                            </tr>
+                            <tr>
+                                <td>保护效益</td>
+                                <td>建筑病害识别速率/预警响应时间</td>
+                                <td>人工识别/1小时</td>
+                                <td>提升70%/15分钟</td>
+                            </tr>
+                            <tr>
+                                <td>社会效益</td>
+                                <td>文化认同度/技术复用率</td>
+                                <td>52%/0</td>
+                                <td>80%（市民功能使用率60%）/3个风貌区复用</td>
+                            </tr>
+                            <tr>
+                                <td>国际传播</td>
+                                <td>外籍游客占比/国际交流次数</td>
+                                <td>26.7%/0</td>
+                                <td>35%/每年5次国际文化交流</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 长远目标 -->
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="image\8.png" alt="长远规划示意图" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h4 mb-4 text-primary">2. 长远目标</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-4">
+                            <h5 class="mb-2"><i class="fa fa-globe text-secondary mr-2"></i>国际示范平台</h5>
+                            <p>依托西部陆海新通道区位优势，将系统升级为“山地历史街区数字保护国际示范平台”，对接ICCROM（国际文化遗产保护与修复研究中心）标准，推动山城巷文化全球化传播</p>
+                        </li>
+                        <li class="mb-4">
+                            <h5 class="mb-2"><i class="fa fa-cubes text-secondary mr-2"></i>元宇宙分馆建设</h5>
+                            <p>基于数字孪生技术，打造“山城巷元宇宙分馆”，实现“线上云游+线下体验”双轨模式，打破地域限制，让全球用户可远程参与文化体验</p>
+                        </li>
+                        <li>
+                            <h5 class="mb-2"><i class="fa fa-graduation-cap text-secondary mr-2"></i>产学研融合</h5>
+                            <p>深化与重庆交通大学、重庆大学等高校合作，开发“文化传承”特色课程，将系统转化为实践教学平台，培养历史文化遗产数智化保护专业人才</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作与联系 -->
+    <section id="contact" class="bg-white py-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>合作与联系</h2>
+            </div>
+
+            <div class="row">
+                <!-- 团队信息与合作方向 -->
+                <div class="col-md-6 mb-6">
+                    <h3 class="h4 mb-4 text-primary">1. 团队信息</h3>
+                    <div class="feature-card mb-4">
+                        <h5 class="mb-3">项目主体</h5>
+                        <p>重庆交通大学建筑与城市规划学院“数智化风貌区保护”团队</p>
+                    </div>
+                    <div class="feature-card mb-4">
+                        <h5 class="mb-3">核心成员</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><strong>负责人</strong>：李翊恺（2022级风景园林） | 电话：18192183182 | 邮箱：2263621673@qq.com
+                            </li>
+                            <li class="mb-2"><strong>指导教师</strong>：郭园（副教授） | 电话：13594015918 | 邮箱：634340302@qq.com</li>
+                            <li><strong>技术核心</strong>：蒋诗旭（程序开发）、周殿雄（数据采集）</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="h4 mb-4 text-primary">2. 合作方向</h3>
+                    <div class="feature-card">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i
+                                    class="fa fa-handshake-o text-secondary mr-2"></i><strong>文物保护机构</strong>：共建建筑病害监测数据共享机制
+                            </li>
+                            <li class="mb-2"><i
+                                    class="fa fa-handshake-o text-secondary mr-2"></i><strong>旅游平台</strong>：嵌入MR体验入口（携程、马蜂窝等）
+                            </li>
+                            <li class="mb-2"><i
+                                    class="fa fa-handshake-o text-secondary mr-2"></i><strong>同类风貌区</strong>：开放文化基因库、三维解析模型API接口（十八梯、磁器口等）
+                            </li>
+                            <li><i
+                                    class="fa fa-handshake-o text-secondary mr-2"></i><strong>高校科研</strong>：联合开展历史文化遗产数智化保护研究
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 联系表单 -->
+                <div class="col-md-6">
+                    <h3 class="h4 mb-4 text-primary">3. 联系我们</h3>
+                    <div class="contact-form">
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">您的姓名</label>
+                                <input type="text" class="form-control" id="name" placeholder="请输入姓名" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="org" class="form-label">所属机构</label>
+                                <input type="text" class="form-control" id="org" placeholder="如：XX文旅公司/XX大学">
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">联系电话</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="请输入手机号" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">电子邮箱</label>
+                                <input type="email" class="form-control" id="email" placeholder="请输入邮箱">
+                            </div>
+                            <div class="mb-3">
+                                <label for="coopType" class="form-label">合作类型</label>
+                                <select class="form-select" id="coopType" required>
+                                    <option value="">请选择合作类型</option>
+                                    <option value="dataShare">数据共享合作</option>
+                                    <option value="techUse">技术复用合作</option>
+                                    <option value="research">科研联合合作</option>
+                                    <option value="other">其他合作</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">留言内容</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="请输入您的合作需求或建议"
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-secondary w-100 py-2">提交申请</button>
+                        </form>
+                    </div>
+
+                    <!-- 办公地址 -->
+                    <div class="mt-6 feature-card text-center">
+                        <h5 class="mb-3"><i class="fa fa-map-marker text-secondary mr-2"></i>办公地址</h5>
+                        <p>重庆交通大学（南岸校区）建筑与城市规划学院302室</p>
+                        <p class="mt-2"><i class="fa fa-envelope text-secondary mr-2"></i>官方邮箱：cqscx_szjh@163.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 footer-info">
+                    <h3 class="footer-title">项目简介</h3>
+                    <p>重庆山城巷数智化感知与保护传播系统，是响应《重庆市历史文化名城保护规划》的创新实践，通过“精准保护-沉浸体验-活态传承”一体化方案，为历史风貌区数智化保护提供可复制模板。</p>
+                </div>
+                <div class="col-md-4 footer-info">
+                    <h3 class="footer-title">快速链接</h3>
+                    <a href="#home" class="footer-link"><i class="fa fa-angle-right mr-2"></i>首页</a>
+                    <a href="#solution" class="footer-link"><i class="fa fa-angle-right mr-2"></i>数智化方案</a>
+                    <a href="#tech" class="footer-link"><i class="fa fa-angle-right mr-2"></i>技术架构</a>
+                    <a href="#benefit" class="footer-link"><i class="fa fa-angle-right mr-2"></i>效益展望</a>
+                    <a href="#contact" class="footer-link"><i class="fa fa-angle-right mr-2"></i>合作联系</a>
+                </div>
+                <div class="col-md-4 footer-info">
+                    <h3 class="footer-title">政策依据</h3>
+                    <a href="https://ghzrzyj.cq.gov.cn/" target="_blank" class="footer-link"><i
+                            class="fa fa-file-text-o mr-2"></i>重庆市历史文化名城保护规划（2021-2035）</a>
+                    <a href="https://www.miit.gov.cn/" target="_blank" class="footer-link"><i
+                            class="fa fa-file-text-o mr-2"></i>虚拟现实与行业应用融合发展行动计划</a>
+                    <a href="https://www.iccrom.org/" target="_blank" class="footer-link"><i
+                            class="fa fa-file-text-o mr-2"></i>数字化时代文化遗产保护指南（ICCROM）</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 重庆山城巷数智化感知与保护传播系统 版权所有 | 重庆交通大学建筑与城市规划学院 监制</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义JS -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 移动端导航栏折叠
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // 表单提交反馈
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('您的合作申请已提交，我们将在3个工作日内与您联系！');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>
